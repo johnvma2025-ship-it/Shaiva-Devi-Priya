@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shaiva Srinivas — Data Analyst Portfolio</title>
+  <style>
+    /* -------------------------
+       Base + Layout
+       ------------------------- */
+    :root{
+      --bg:#0f1724;           /* deep navy */
+      --card:#0b1220;         /* slightly lighter */
+      --accent:#6ee7b7;       /* mint */
+      --muted:#9aa7b2;
+      --glass: rgba(255,255,255,0.04);
+      --maxw: 980px;
+      --radius:14px;
+      --gap:18px;
+      font-family: Inter, ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #dff6f0;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:
+      radial-gradient(1200px 400px at 10% 10%, rgba(110,231,183,0.06), transparent 6%),
+      linear-gradient(180deg,#071021 0%, var(--bg) 70%);
+      font-size:16px; -webkit-font-smoothing:antialiased;}
+    .wrap{max-width:var(--maxw);margin:34px auto;padding:28px;display:grid;grid-template-columns: 360px 1fr;gap:28px;}
+
+    /* -------------------------
+       Left column (card)
+       ------------------------- */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.6), inset 0 -2px 0 rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    .avatar{
+      width:100%; display:flex;align-items:center;gap:12px;margin-bottom:14px;
+    }
+    .avatar svg{width:84px;height:84px;border-radius:12px;background:linear-gradient(135deg,#06303a,#0b4150);padding:10px}
+    .name{font-size:20px;font-weight:700;margin:0}
+    .sub{color:var(--muted);font-size:13px;margin-top:4px}
+    .line{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.04),transparent);margin:18px 0;border-radius:4px}
+
+    .info p{margin:6px 0;color:var(--muted);font-size:14px}
+    .skill-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .tag{background:var(--glass);padding:8px 10px;border-radius:10px;font-size:13px;color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
+
+    .download-btn{
+      display:inline-block;margin-top:14px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#3dd6a0);
+      color:#042223;text-decoration:none;font-weight:600;border:0;box-shadow:0 6px 18px rgba(110,231,183,0.08)
+    }
+
+    /* -------------------------
+       Main Column
+       ------------------------- */
+    .main{
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.006));
+      border-radius:var(--radius); padding:20px; border:1px solid rgba(255,255,255,0.02);
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+    }
+    h2{margin:6px 0 10px 0;font-size:18px;color:#e6fff6}
+    p.lead{color:var(--muted);margin-top:0;font-size:15px;line-height:1.45}
+
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:14px}
+    .proj{
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+      border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.02);
+      min-height:160px;display:flex;gap:12px;align-items:flex-start;
+    }
+    .proj .thumb{width:120px;height:96px;border-radius:8px;flex:0 0 120px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg, rgba(110,231,183,0.06), rgba(61,214,160,0.03));border:1px solid rgba(255,255,255,0.02)}
+    .proj .meta{flex:1}
+    .proj h3{margin:0;font-size:15px}
+    .proj p{margin:6px 0;color:var(--muted);font-size:14px}
+
+    .tech{font-size:13px;color:var(--muted);margin-top:8px}
+    .links{display:flex;gap:10px;margin-top:12px}
+    .chip{padding:8px 10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.03);font-size:13px;color:var(--muted);text-decoration:none}
+
+    /* -------------------------
+       Responsive & footer
+       ------------------------- */
+    @media (max-width:900px){
+      .wrap{grid-template-columns:1fr; padding:20px}
+      .projects{grid-template-columns:1fr}
+      .avatar{justify-content:center}
+    }
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center;padding:12px}
+    .cta{
+      display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap
+    }
+
+    /* subtle highlight */
+    .accent-text{color:var(--accent);font-weight:600}
+    .badge{font-size:12px;background:rgba(255,255,255,0.02);padding:6px 8px;border-radius:8px;color:var(--muted)}
+    .stack{display:flex;gap:8px;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- LEFT -->
+    <aside class="card">
+      <div class="avatar">
+        <!-- simple SVG avatar / logo -->
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="logo">
+          <rect width="64" height="64" rx="10" fill="#03313a"/>
+          <g transform="translate(8,10)" fill="none" stroke="#6ee7b7" stroke-width="1.8">
+            <path d="M4 34c4-6 16-12 28-10" stroke-linecap="round"/>
+            <path d="M4 18c6-6 20-6 28 2" stroke-linecap="round"/>
+            <circle cx="10" cy="8" r="4" fill="#6ee7b7" />
+          </g>
+        </svg>
+
+        <div style="flex:1">
+          <div class="name">Shaiva Srinivas</div>
+          <div class="sub">Data Analyst — Financial & Healthcare Analytics</div>
+        </div>
+      </div>
+
+      <div class="line"></div>
+
+      <div class="info">
+        <p><strong class="accent-text">Location</strong><br>Kansas City, MO</p>
+        <p><strong class="accent-text">Contact</strong><br>+1 913-413-4452 • <a href="mailto:devipriyashaiva7@gmail.com" style="color:var(--accent);text-decoration:none">devipriyashaiva7@gmail.com</a></p>
+        <p><strong class="accent-text">LinkedIn</strong><br><a href="https://linkedin.com/in/devishaiva" style="color:var(--accent);text-decoration:none" target="_blank">linkedin.com/in/devishaiva</a></p>
+      </div>
+
+      <div class="line"></div>
+
+      <div>
+        <div style="font-size:13px;color:var(--muted);">Core Skills</div>
+        <div class="skill-tags" style="margin-top:8px">
+          <span class="tag">SQL / T-SQL / PL/SQL</span>
+          <span class="tag">Python (pandas)</span>
+          <span class="tag">Power BI / Tableau</span>
+          <span class="tag">Informatica / SSIS</span>
+          <span class="tag">ETL & Data Modeling</span>
+          <span class="tag">SAS / SPSS</span>
+        </div>
+      </div>
+
+      <a href="Shaiva_S_Resume.docx" class="download-btn" download>Download Resume (DOCX)</a>
+
+      <div class="line"></div>
+
+      <div>
+        <div style="font-size:13px;color:var(--muted)">Availability</div>
+        <p style="margin:6px 0;color:var(--muted)">Authorized to work in the U.S. on F-1 OPT (can discuss sponsorship options)</p>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT -->
+    <main class="main">
+      <section>
+        <h2>About</h2>
+        <p class="lead">Results-driven Data Analyst with 6+ years of experience delivering analytics and BI solutions for healthcare and banking domains. I convert raw data into actionable insights using SQL, Python, Power BI, and Tableau. I design ETL processes, build dashboards for executive decision-making, and ensure data quality and regulatory compliance (HIPAA, AML).</p>
+      </section>
+
+      <section style="margin-top:18px;">
+        <h2>Featured Projects</h2>
+        <div class="projects">
+
+          <!-- Project 1 -->
+          <article class="proj">
+            <div class="thumb" aria-hidden="true">
+              <!-- small SVG dashboard icon -->
+              <svg width="96" height="72" viewBox="0 0 96 72" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="4" rx="6" width="92" height="64" fill="none" stroke="#6ee7b7" stroke-opacity="0.15"/>
+                <rect x="10" y="14" width="24" height="12" rx="3" fill="#6ee7b7" fill-opacity="0.08"/>
+                <rect x="10" y="30" width="36" height="10" rx="3" fill="#6ee7b7" fill-opacity="0.06"/>
+                <rect x="52" y="16" width="30" height="26" rx="3" fill="#6ee7b7" fill-opacity="0.04"/>
+                <circle cx="68" cy="44" r="5" fill="#6ee7b7" />
+              </svg>
+            </div>
+            <div class="meta">
+              <h3>Healthcare Claims Dashboard</h3>
+              <p>Interactive Tableau dashboard analyzing PBM claims and provider utilization for a pharmaceutical client. Visualizes cost drivers, claim adjudication rates, and geospatial patient volumes.</p>
+              <div class="tech">Tech: Tableau, SQL Server, Python (pandas), SSIS — <span class="badge">HIPAA-compliant</span></div>
+              <div class="links">
+                <a class="chip" href="#" title="View Screenshot (placeholder)">Screenshot</a>
+                <a class="chip" href="#" title="More details (placeholder)">Case Study</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="proj">
+            <div class="thumb" aria-hidden="true">
+              <!-- fraud detection icon -->
+              <svg width="96" height="72" viewBox="0 0 96 72" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="4" rx="6" width="92" height="64" fill="none" stroke="#6ee7b7" stroke-opacity="0.15"/>
+                <path d="M16 44c6-10 18-14 30-10" stroke="#6ee7b7" stroke-width="2" fill="none" stroke-opacity="0.16"/>
+                <rect x="18" y="18" width="60" height="14" rx="3" fill="#6ee7b7" fill-opacity="0.06"/>
+                <circle cx="72" cy="44" r="6" fill="#6ee7b7" />
+              </svg>
+            </div>
+            <div class="meta">
+              <h3>Banking Fraud Detection — Analytics</h3>
+              <p>Designed risk-scoring pipelines for transaction monitoring (AML-related). Created Tableau reports and SQL-based aggregation to flag suspicious patterns and reduce false positives.</p>
+              <div class="tech">Tech: Hive, Oracle, SQL, Tableau, Python — <span class="badge">AML workflows</span></div>
+              <div class="links">
+                <a class="chip" href="#" title="View Notebook (placeholder)">Notebook</a>
+                <a class="chip" href="#" title="View Dashboard (placeholder)">Dashboard</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="proj">
+            <div class="thumb" aria-hidden="true">
+              <!-- ETL icon -->
+              <svg width="96" height="72" viewBox="0 0 96 72" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="4" rx="6" width="92" height="64" fill="none" stroke="#6ee7b7" stroke-opacity="0.15"/>
+                <rect x="18" y="18" width="20" height="12" rx="3" fill="#6ee7b7" fill-opacity="0.06"/>
+                <rect x="40" y="30" width="20" height="12" rx="3" fill="#6ee7b7" fill-opacity="0.06"/>
+                <rect x="62" y="12" width="16" height="20" rx="3" fill="#6ee7b7" fill-opacity="0.06"/>
+              </svg>
+            </div>
+            <div class="meta">
+              <h3>ETL Automation & Data Quality</h3>
+              <p>Built SSIS/Informatica ETL jobs and data quality checks to centralize provider & member data into a reporting mart. Reduced manual reconciliation by 40% and improved reporting SLAs.</p>
+              <div class="tech">Tech: SSIS, Informatica, SQL Server, SSRS</div>
+              <div class="links">
+                <a class="chip" href="#" title="View Architecture (placeholder)">Architecture</a>
+                <a class="chip" href="#" title="View Logs (placeholder)">Validation Report</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="proj">
+            <div class="thumb" aria-hidden="true">
+              <!-- visualization icon -->
+              <svg width="96" height="72" viewBox="0 0 96 72" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="4" rx="6" width="92" height="64" fill="none" stroke="#6ee7b7" stroke-opacity="0.15"/>
+                <rect x="14" y="18" width="12" height="28" rx="2" fill="#6ee7b7" fill-opacity="0.06"/>
+                <rect x="34" y="12" width="12" height="34" rx="2" fill="#6ee7b7" fill-opacity="0.06"/>
+                <rect x="54" y="24" width="12" height="22" rx="2" fill="#6ee7b7" fill-opacity="0.06"/>
+              </svg>
+            </div>
+            <div class="meta">
+              <h3>Ad-hoc Analytics & A/B Testing</h3>
+              <p>Performed A/B analyses using R and Excel to optimize email delivery timing and content; built automated reporting to surface test results and recommendations.</p>
+              <div class="tech">Tech: R, Excel, Tableau</div>
+              <div class="links">
+                <a class="chip" href="#" title="A/B Report (placeholder)">Report</a>
+                <a class="chip" href="#" title="Datasets (placeholder)">Dataset</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section style="margin-top:20px;">
+        <h2>Project Highlights & Code Snippets</h2>
+        <p class="lead">Below are short excerpts that show practical examples recruiters like to see.</p>
+
+        <div style="background:#031217;border-radius:10px;padding:12px;margin-top:12px;border:1px solid rgba(255,255,255,0.02)">
+          <pre style="white-space:pre-wrap;color:#c9ffee;padding:6px;margin:0;font-size:13px;line-height:1.45">
+-- Example SQL: monthly claims aggregation (simplified)
+SELECT claim_month,
+       COUNT(1) AS total_claims,
+       SUM(claim_amount) AS total_amount,
+       AVG(process_time_minutes) AS avg_process_mins
+FROM claims_fact
+WHERE claim_date BETWEEN '2024-01-01' AND '2024-12-31'
+GROUP BY claim_month
+ORDER BY claim_month;
+          </pre>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">
+          <div style="flex:1">
+            <div style="font-size:13px;color:var(--muted)">Sample Python (pandas) snippet</div>
+            <pre style="background:#031217;border-radius:8px;padding:10px;color:#c9ffee;margin:8px 0;font-size:13px">
+import pandas as pd
+df = pd.read_csv('claims_2024.csv')
+df['claim_month'] = pd.to_datetime(df['claim_date']).dt.to_period('M')
+summary = df.groupby('claim_month').agg({
+  'claim_id':'count','claim_amount':'sum','process_time':'mean'
+}).reset_index()
+            </pre>
+          </div>
+          <div style="min-width:220px">
+            <div style="font-size:13px;color:var(--muted)">Quick wins</div>
+            <ul style="color:var(--muted);margin:8px 0 0 18px">
+              <li>Cut report runtime by 30% via query refactor.</li>
+              <li>Automated ETL checkpoints saving 20 hrs/week.</li>
+              <li>Built dashboards used in executive review cycles.</li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+
+      <footer>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div style="text-align:left">
+            <div style="font-weight:600">Contact</div>
+            <div style="color:var(--muted)">Kansas City, MO • <a href="mailto:devipriyashaiva7@gmail.com" style="color:var(--accent);text-decoration:none">devipriyashaiva7@gmail.com</a></div>
+          </div>
+          <div>
+            <a class="chip" href="Shaiva_S_Resume.docx" download>Download Resume</a>
+            <a class="chip" href="https://linkedin.com/in/devishaiva" target="_blank">LinkedIn</a>
+          </div>
+        </div>
+        <div style="margin-top:10px;color:var(--muted);font-size:13px">Built & designed by Shaiva — ready to customize. Put real links for "Screenshot", "Notebook", or "Dashboard" to demonstrate work.</div>
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>
